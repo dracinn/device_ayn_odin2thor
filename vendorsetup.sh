@@ -14,7 +14,7 @@ export FOX_VIRTUAL_AB_DEVICE=1
 export FOX_VANILLA_BUILD=1
 
 # Theme + screen - must be env-visible or soong theme selection fails
-export TW_THEME=landscape_hdpi
+export TW_THEME=portrait_hdpi
 export DEVICE_RESOLUTION="1920x1080"
 export TARGET_SCREEN_WIDTH=1920
 export TARGET_SCREEN_HEIGHT=1080
