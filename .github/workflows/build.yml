@@ -1,0 +1,73 @@
+name: OrangeFox Recovery Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 330
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL || true
+          sudo docker rmi $(docker images -q) 2>/dev/null || true
+          sudo swapoff -a || true
+          sudo rm -f /swapfile || true
+          df -h /
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq git-core gnupg flex bison build-essential zip curl \
+            zlib1g-dev libc6-dev-i386 libncurses5 lib32ncurses5-dev x11proto-core-dev \
+            libx11-dev lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip fontconfig \
+            python3 openjdk-11-jdk ccache lz4 liblz4-tool bc rsync zstd
+          mkdir -p ~/bin && curl -s https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+          chmod a+x ~/bin/repo && echo "$HOME/bin" >> $GITHUB_PATH
+          git config --global user.email "ci@orangefox.local"
+          git config --global user.name "OrangeFox CI"
+          git config --global color.ui false
+
+      - name: Sync OrangeFox fox_12.1 sources
+        run: |
+          mkdir -p ~/fox && cd ~/fox
+          curl -sL -o orangefox_sync.sh "https://gitlab.com/OrangeFox/sync/-/raw/master/orangefox_sync.sh"
+          chmod +x orangefox_sync.sh
+          bash orangefox_sync.sh --branch 12.1 --path ~/fox/fox_12.1
+          df -h /
+
+      - name: Clone device tree
+        run: |
+          cd ~/fox/fox_12.1
+          mkdir -p device/ayn
+          git clone --depth=1 https://github.com/dracinn/device_ayn_odin2thor -b ${{ github.ref_name }} device/ayn/odin2thor || \
+          git clone --depth=1 https://github.com/dracinn/device_ayn_odin2thor device/ayn/odin2thor
+
+      - name: Build OrangeFox recovery
+        run: |
+          cd ~/fox/fox_12.1
+          export FOX_VIRTUAL_AB_DEVICE=1
+          export OF_MAINTAINER=dracinn
+          export FOX_USE_TWRP_RECOVERY_IMAGE_BUILDER=1
+          export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
+          export FOX_VANILLA_BUILD=1
+          export LC_ALL=C
+          source build/envsetup.sh
+          lunch twrp_odin2thor-eng
+          mka recoveryimage -j$(nproc)
+
+      - name: List output
+        if: always()
+        run: ls -la ~/fox/fox_12.1/out/target/product/odin2thor/ 2>/dev/null | head -20 || echo "no output dir"
+
+      - name: Upload recovery image
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orangefox-odin2thor
+          path: |
+            ~/fox/fox_12.1/out/target/product/odin2thor/recovery.img
+            ~/fox/fox_12.1/out/target/product/odin2thor/OrangeFox*.zip
+          if-no-files-found: warn
