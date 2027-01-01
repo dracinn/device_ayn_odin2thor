@@ -54,8 +54,15 @@ jobs:
           export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
           export FOX_VANILLA_BUILD=1
           export LC_ALL=C
+          set +e
           source build/envsetup.sh
-          lunch twrp_odin2thor-eng
+          echo "envsetup rc=$?"
+          lunch twrp_odin2thor-eng 2>&1 | tee /tmp/lunch.log
+          echo "lunch rc=$?"
+          echo "--- products containing odin2thor:"
+          ls device/ayn/odin2thor/ 2>&1
+          cat /tmp/lunch.log | tail -20
+          set -e
           mka recoveryimage -j$(nproc)
 
       - name: List output
