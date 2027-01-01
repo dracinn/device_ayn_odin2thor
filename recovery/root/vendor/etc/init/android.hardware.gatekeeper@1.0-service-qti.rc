@@ -1,8 +1,10 @@
 service gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
-    class early_hal
-    user system
-    group system
+    class hal
+    user root
+    group root
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib:/system/lib64:/system/lib:/sbin
     disabled
+    seclabel u:r:recovery:s0
 
 on property:vendor.gatekeeper.is_security_level_spu=0
     enable gatekeeper-1-0
