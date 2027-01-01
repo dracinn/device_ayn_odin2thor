@@ -128,7 +128,7 @@ TW_INCLUDE_FASTBOOTD := true
 
 # Other TWRP Configurations
 TW_THEME := landscape_hdpi
-TW_FRAMERATE := 60
+TW_FRAMERATE := 120
 RECOVERY_SDCARD_ON_DATA := true
 TARGET_RECOVERY_QCOM_RTC_FIX := true
 TW_EXCLUDE_DEFAULT_USB_INIT := true
@@ -147,8 +147,8 @@ TW_DEFAULT_BRIGHTNESS := 200
 TW_EXCLUDE_APEX := true
 TW_HAS_EDL_MODE := true
 # Haptic
-TW_SUPPORT_INPUT_AIDL_HAPTICS := false
-TW_SUPPORT_INPUT_AIDL_HAPTICS_FQNAME := "IVibrator/vibratorfeature"
+TW_SUPPORT_INPUT_AIDL_HAPTICS := true
+TW_SUPPORT_INPUT_AIDL_HAPTICS_FQNAME := "IVibrator/default"
 TW_SUPPORT_INPUT_AIDL_HAPTICS_FIX_OFF := true
 TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
 TW_LOAD_VENDOR_MODULES := "adsp_loader_dlkm.ko qti_battery_charger.ko focaltech_fts.ko synaptics_dsx.ko hynitron.ko thor-gamepad.ko moorechip-joystick.ko ayn-miniled.ko i2c-msm-geni.ko spi-msm-geni.ko pm8941-pwrkey.ko qcom-hv-haptics.ko max31760_fan.ko leds-qti-tri-led.ko pwm-qti-lpg.ko msm_drm.ko"
@@ -156,4 +156,3 @@ TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone35/temp"
 TW_BATTERY_SYSFS_WAIT_SECONDS := 6
 TW_BACKUP_EXCLUSIONS := /data/fonts
 TW_DEVICE_VERSION := AYN_THOR-A13-evoX
-TW_NO_HAPTICS := true
