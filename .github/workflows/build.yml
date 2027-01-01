@@ -33,8 +33,8 @@ jobs:
       - name: Sync OrangeFox fox_12.1 sources
         run: |
           mkdir -p ~/fox && cd ~/fox
-          curl -sL -o orangefox_sync.sh "https://gitlab.com/OrangeFox/sync/-/raw/master/orangefox_sync.sh"
-          chmod +x orangefox_sync.sh
+          git clone --depth=1 https://gitlab.com/OrangeFox/sync.git foxsync
+          cd foxsync
           bash orangefox_sync.sh --branch 12.1 --path ~/fox/fox_12.1
           df -h /
 
