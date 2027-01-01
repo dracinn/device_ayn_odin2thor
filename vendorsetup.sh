@@ -40,3 +40,12 @@ export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
 export OF_DONT_PATCH_ENCRYPTED_DEVICE=1
 export FOX_USE_TWRP_RECOVERY_IMAGE_BUILDER=1
 export OF_USE_LATEST_MAGISK=1
+
+# Thor display orientation: portrait-native panel, rotate 90 for landscape handheld
+# (LineageOS thor recovery uses ROTATION_RIGHT; runtime override: persist.twrp.rotation)
+export TW_ROTATION=90
+export RECOVERY_TOUCHSCREEN_SWAP_XY=true
+export RECOVERY_TOUCHSCREEN_FLIP_X=true
+export TW_BRIGHTNESS_PATH='"/sys/class/backlight/ae96000.dsi.0/brightness"'
+export TW_SUPPORT_INPUT_AIDL_HAPTICS=true
+export TW_SUPPORT_INPUT_AIDL_HAPTICS_FIX_OFF=true

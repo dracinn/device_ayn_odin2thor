@@ -138,8 +138,14 @@ TW_USE_TOOLBOX := true
 TARGET_USES_MKE2FS := true
 TW_INCLUDE_FUSE_EXFAT := true
 TW_INCLUDE_FUSE_NTFS := true
-TW_INPUT_BLACKLIST := "hbtp_vm"
-TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel0-backlight/brightness"
+# Thor top panel is portrait-native 1080x1920; rotate 90 for landscape handheld use
+# (matches LineageOS ro.minui.default_rotation ROTATION_RIGHT for thor)
+TW_ROTATION := 90
+RECOVERY_TOUCHSCREEN_SWAP_XY := true
+RECOVERY_TOUCHSCREEN_FLIP_X := true
+# Blacklist bottom-screen touch (focaltech ft5452); top screen is synaptics_dsx
+TW_INPUT_BLACKLIST := "generic ft5452\x0ageneric ft5452 (8d)\x0afts_ts"
+TW_BRIGHTNESS_PATH := "/sys/class/backlight/ae96000.dsi.0/brightness"
 TW_MAX_BRIGHTNESS := 2047
 TW_EXTRA_LANGUAGES := true
 TW_DEFAULT_LANGUAGE := en_US
